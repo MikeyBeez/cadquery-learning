@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dolly Robot - SVG Views</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #1a1a1a;
+            color: #ffffff;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #4a9eff;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 40px;
+        }
+        
+        .svg-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+            gap: 30px;
+        }
+        
+        .svg-card {
+            background: #2a2a2a;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        .svg-header {
+            background: #333;
+            padding: 15px 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .svg-container {
+            background: white;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .svg-container img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+        }
+        
+        .file-info {
+            background: #333;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            color: #aaa;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .download-btn {
+            background: #4a9eff;
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            border-radius: 6px;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+        
+        .download-btn:hover {
+            background: #357abd;
+        }
+        
+        .error-msg {
+            color: #ff4444;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .svg-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 Dolly Robot</h1>
+        <p class="subtitle">Technical Drawing Views - Generated from CADQuery</p>
+        
+        <div class="svg-grid">
+            <div class="svg-card">
+                <div class="svg-header">📐 Isometric View</div>
+                <div class="svg-container">
+                    <img src="hardware/svg/dolly_assembly_iso.svg" alt="Isometric View" onerror="this.parentElement.innerHTML='<div class=error-msg>SVG file not found</div>'">
+                </div>
+                <div class="file-info">
+                    <span>dolly_assembly_iso.svg</span>
+                    <a href="hardware/svg/dolly_assembly_iso.svg" class="download-btn" download>Download</a>
+                </div>
+            </div>
+            
+            <div class="svg-card">
+                <div class="svg-header">⬆️ Top View</div>
+                <div class="svg-container">
+                    <img src="hardware/svg/dolly_assembly_top.svg" alt="Top View" onerror="this.parentElement.innerHTML='<div class=error-msg>SVG file not found</div>'">
+                </div>
+                <div class="file-info">
+                    <span>dolly_assembly_top.svg</span>
+                    <a href="hardware/svg/dolly_assembly_top.svg" class="download-btn" download>Download</a>
+                </div>
+            </div>
+            
+            <div class="svg-card">
+                <div class="svg-header">👤 Front View</div>
+                <div class="svg-container">
+                    <img src="hardware/svg/dolly_assembly_front.svg" alt="Front View" onerror="this.parentElement.innerHTML='<div class=error-msg>SVG file not found</div>'">
+                </div>
+                <div class="file-info">
+                    <span>dolly_assembly_front.svg</span>
+                    <a href="hardware/svg/dolly_assembly_front.svg" class="download-btn" download>Download</a>
+                </div>
+            </div>
+            
+            <div class="svg-card">
+                <div class="svg-header">➡️ Side View</div>
+                <div class="svg-container">
+                    <img src="hardware/svg/dolly_assembly_side.svg" alt="Side View" onerror="this.parentElement.innerHTML='<div class=error-msg>SVG file not found</div>'">
+                </div>
+                <div class="file-info">
+                    <span>dolly_assembly_side.svg</span>
+                    <a href="hardware/svg/dolly_assembly_side.svg" class="download-btn" download>Download</a>
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 40px; text-align: center; color: #666;">
+            <p>Files generated in: /Users/bard/Code/cadquery-learning/hardware/</p>
+            <p>To view SVG files directly: <code>open hardware/svg/dolly_assembly_iso.svg</code></p>
+        </div>
+    </div>
+</body>
+</html>

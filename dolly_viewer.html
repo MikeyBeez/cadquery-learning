@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dolly Robot - 3D Model Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #94a3b8;
+        }
+        
+        .view-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .view-card {
+            background: #1e293b;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .view-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .view-header {
+            background: #334155;
+            padding: 15px 20px;
+            border-bottom: 1px solid #475569;
+        }
+        
+        .view-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .view-icon {
+            font-size: 1.5rem;
+        }
+        
+        .svg-container {
+            background: #0f172a;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .svg-container object {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 20px;
+        }
+        
+        .download-section {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .download-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #f1f5f9;
+        }
+        
+        .format-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .format-card {
+            background: #334155;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            transition: background 0.3s ease;
+        }
+        
+        .format-card:hover {
+            background: #475569;
+        }
+        
+        .format-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .format-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #e2e8f0;
+        }
+        
+        .format-desc {
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+        
+        .format-link {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 16px;
+            background: #3b82f6;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+        
+        .format-link:hover {
+            background: #2563eb;
+        }
+        
+        .controls {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            background: #475569;
+            color: #e2e8f0;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #64748b;
+        }
+        
+        .btn.active {
+            background: #3b82f6;
+        }
+        
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            font-size: 1.2rem;
+            color: #64748b;
+        }
+        
+        .error {
+            color: #ef4444;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: #64748b;
+            border-top: 1px solid #334155;
+            margin-top: 60px;
+        }
+        
+        @media (max-width: 768px) {
+            .view-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .svg-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Dolly Robot</h1>
+            <p class="subtitle">3D Model Gallery - Technical Views</p>
+        </header>
+        
+        <div class="controls">
+            <button class="btn active" onclick="showPart('assembly')">Complete Assembly</button>
+            <button class="btn" onclick="showPart('frame')">Frame Structure</button>
+            <button class="btn" onclick="showPart('base')">Base Plate</button>
+            <button class="btn" onclick="showPart('all')">Show All</button>
+        </div>
+        
+        <div class="view-grid" id="assembly-views">
+            <div class="view-card">
+                <div class="view-header">
+                    <h3 class="view-title">
+                        <span class="view-icon">📐</span>
+                        Isometric View
+                    </h3>
+                </div>
+                <div class="svg-container">
+                    <object data="hardware/svg/dolly_assembly_iso.svg" type="image/svg+xml">
+                        <div class="loading">Loading SVG...</div>
+                    </object>
+                </div>
+            </div>
+            
+            <div class="view-card">
+                <div class="view-header">
+                    <h3 class="view-title">
+                        <span class="view-icon">⬆️</span>
+                        Top View
+                    </h3>
+                </div>
+                <div class="svg-container">
+                    <object data="hardware/svg/dolly_assembly_top.svg" type="image/svg+xml">
+                        <div class="loading">Loading SVG...</div>
+                    </object>
+                </div>
+            </div>
+            
+            <div class="view-card">
+                <div class="view-header">
+                    <h3 class="view-title">
+                        <span class="view-icon">👤</span>
+                        Front View
+                    </h3>
+                </div>
+                <div class="svg-container">
+                    <object data="hardware/svg/dolly_assembly_front.svg" type="image/svg+xml">
+                        <div class="loading">Loading SVG...</div>
+                    </object>
+                </div>
+            </div>
+            
+            <div class="view-card">
+                <div class="view-header">
+                    <h3 class="view-title">
+                        <span class="view-icon">➡️</span>
+                        Side View
+                    </h3>
+                </div>
+                <div class="svg-container">
+                    <object data="hardware/svg/dolly_assembly_side.svg" type="image/svg+xml">
+                        <div class="loading">Loading SVG...</div>
+                    </object>
+                </div>
+            </div>
+        </div>
+        
+        <div class="download-section">
+            <h2>📥 Download Files</h2>
+            <div class="format-grid">
+                <div class="format-card">
+                    <div class="format-icon">📐</div>
+                    <div class="format-name">STEP Files</div>
+                    <div class="format-desc">For CAD software</div>
+                    <a href="hardware/step/dolly_complete_assembly.step" class="format-link" download>Download STEP</a>
+                </div>
+                
+                <div class="format-card">
+                    <div class="format-icon">🖨️</div>
+                    <div class="format-name">STL Files</div>
+                    <div class="format-desc">For 3D printing</div>
+                    <a href="hardware/stl/dolly_complete_assembly.stl" class="format-link" download>Download STL</a>
+                </div>
+                
+                <div class="format-card">
+                    <div class="format-icon">🎨</div>
+                    <div class="format-name">SVG Drawings</div>
+                    <div class="format-desc">Vector graphics</div>
+                    <a href="#" class="format-link" onclick="downloadAllSVGs()">Download All SVGs</a>
+                </div>
+                
+                <div class="format-card">
+                    <div class="format-icon">🌐</div>
+                    <div class="format-name">View Online</div>
+                    <div class="format-desc">3D viewers</div>
+                    <a href="https://www.viewstl.com/" class="format-link" target="_blank">ViewSTL</a>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Dolly Robot - Open Source Modular Robot Project</p>
+            <p>Generated with CADQuery | View in any modern browser</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Function to show different parts
+        function showPart(part) {
+            // Update active button
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // In a full implementation, this would load different SVG sets
+            if (part === 'frame') {
+                alert('Frame views coming soon! Run dolly_frame_structure.py to generate.');
+            } else if (part === 'base') {
+                alert('Base plate views coming soon! Run dolly_heavy_parts.py to generate.');
+            } else if (part === 'all') {
+                alert('Showing all available views.');
+            }
+        }
+        
+        // Function to download all SVGs
+        function downloadAllSVGs() {
+            const svgFiles = [
+                'dolly_assembly_iso.svg',
+                'dolly_assembly_top.svg',
+                'dolly_assembly_front.svg',
+                'dolly_assembly_side.svg'
+            ];
+            
+            svgFiles.forEach(file => {
+                const link = document.createElement('a');
+                link.href = 'hardware/svg/' + file;
+                link.download = file;
+                link.click();
+            });
+        }
+        
+        // Check if SVG files loaded properly
+        window.addEventListener('load', function() {
+            const objects = document.querySelectorAll('object');
+            objects.forEach(obj => {
+                obj.addEventListener('load', function() {
+                    // SVG loaded successfully
+                    const svgDoc = obj.contentDocument;
+                    if (svgDoc) {
+                        // Can manipulate SVG here if needed
+                        console.log('SVG loaded:', obj.data);
+                    }
+                });
+                
+                obj.addEventListener('error', function() {
+                    // SVG failed to load
+                    obj.innerHTML = '<div class="error">Failed to load SVG. Make sure files are generated.</div>';
+                });
+            });
+        });
+        
+        // Add zoom functionality
+        document.querySelectorAll('.svg-container').forEach(container => {
+            let scale = 1;
+            container.addEventListener('wheel', function(e) {
+                e.preventDefault();
+                scale += e.deltaY * -0.001;
+                scale = Math.min(Math.max(.5, scale), 3);
+                const obj = container.querySelector('object');
+                obj.style.transform = `scale(${scale})`;
+            });
+        });
+    </script>
+</body>
+</html>

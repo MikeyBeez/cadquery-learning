@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dolly Robot - Technical Drawings Gallery</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .header {
+            background: #2563eb;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .controls {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .btn-group {
+            display: inline-flex;
+            gap: 10px;
+            margin: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            background: #e5e7eb;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #d1d5db;
+            transform: translateY(-1px);
+        }
+        
+        .btn.active {
+            background: #2563eb;
+            color: white;
+        }
+        
+        .drawing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .drawing-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .drawing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        
+        .drawing-header {
+            background: #f3f4f6;
+            padding: 15px 20px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .drawing-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .drawing-badge {
+            background: #2563eb;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        
+        .drawing-content {
+            background: white;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .drawing-content img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            border: 1px solid #e5e7eb;
+            border-radius: 4px;
+        }
+        
+        .drawing-footer {
+            background: #f9fafb;
+            padding: 15px 20px;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .download-btn {
+            background: #10b981;
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+        
+        .download-btn:hover {
+            background: #059669;
+        }
+        
+        .info-section {
+            background: #fef3c7;
+            border: 1px solid #fbbf24;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .info-section h3 {
+            margin-top: 0;
+            color: #92400e;
+        }
+        
+        .drawing-set {
+            margin-bottom: 50px;
+        }
+        
+        .set-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        
+        @media (max-width: 768px) {
+            .drawing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🤖 Dolly Robot Technical Drawings</h1>
+        <p>Professional CAD drawings generated with CADQuery</p>
+    </div>
+    
+    <div class="container">
+        <div class="info-section">
+            <h3>📋 About These Drawings</h3>
+            <p>These technical drawings are automatically generated from 3D CAD models. The labeled versions include component names, dimensions, and assembly information suitable for manufacturing documentation.</p>
+        </div>
+        
+        <div class="controls">
+            <h3>View Options</h3>
+            <div class="btn-group">
+                <button class="btn active" onclick="showSet('all')">Show All</button>
+                <button class="btn" onclick="showSet('labeled')">Labeled Only</button>
+                <button class="btn" onclick="showSet('original')">Original Only</button>
+            </div>
+        </div>
+        
+        <!-- Labeled Drawings -->
+        <div class="drawing-set" id="labeled-set">
+            <h2 class="set-title">📐 Labeled Technical Drawings</h2>
+            <div class="drawing-grid">
+                <div class="drawing-card">
+                    <div class="drawing-header">
+                        <span class="drawing-title">Isometric View</span>
+                        <span class="drawing-badge">With Labels</span>
+                    </div>
+                    <div class="drawing-content">
+                        <img src="hardware/svg/dolly_assembly_iso_labeled.svg" alt="Isometric View with Labels">
+                    </div>
+                    <div class="drawing-footer">
+                        <span>Complete 3D perspective</span>
+                        <a href="hardware/svg/dolly_assembly_iso_labeled.svg" class="download-btn" download>Download SVG</a>
+                    </div>
+                </div>
+                
+                <div class="drawing-card">
+                    <div class="drawing-header">
+                        <span class="drawing-title">Top View</span>
+                        <span class="drawing-badge">With Labels</span>
+                    </div>
+                    <div class="drawing-content">
+                        <img src="hardware/svg/dolly_assembly_top_labeled.svg" alt="Top View with Labels">
+                    </div>
+                    <div class="drawing-footer">
+                        <span>Plan view from above</span>
+                        <a href="hardware/svg/dolly_assembly_top_labeled.svg" class="download-btn" download>Download SVG</a>
+                    </div>
+                </div>
+                
+                <div class="drawing-card">
+                    <div class="drawing-header">
+                        <span class="drawing-title">Front View</span>
+                        <span class="drawing-badge">With Labels</span>
+                    </div>
+                    <div class="drawing-content">
+                        <img src="hardware/svg/dolly_assembly_front_labeled.svg" alt="Front View with Labels">
+                    </div>
+                    <div class="drawing-footer">
+                        <span>Elevation view</span>
+                        <a href="hardware/svg/dolly_assembly_front_labeled.svg" class="download-btn" download>Download SVG</a>
+                    </div>
+                </div>
+                
+                <div class="drawing-card">
+                    <div class="drawing-header">
+                        <span class="drawing-title">Side View</span>
+                        <span class="drawing-badge">With Labels</span>
+                    </div>
+                    <div class="drawing-content">
+                        <img src="hardware/svg/dolly_assembly_side_labeled.svg" alt="Side View with Labels">
+                    </div>
+                    <div class="drawing-footer">
+                        <span>Profile view</span>
+                        <a href="hardware/svg/dolly_assembly_side_labeled.svg" class="download-btn" download>Download SVG</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Original Drawings -->
+        <div class="drawing-set" id="original-set">
+            <h2 class="set-title">📏 Original Technical Drawings</h2>
+            <div class="drawing-grid">
+                <div class="drawing-card">
+                    <div class="drawing-header">
+                        <span class="drawing-title">Isometric View</span>
+                        <span class="drawing-badge" style="background: #6b7280;">Original</span>
+                    </div>
+                    <div class="drawing-content">
+                        <img src="hardware/svg/dolly_assembly_iso.svg" alt="Isometric View">
+                    </div>
+                    <div class="drawing-footer">
+                        <span>Clean technical drawing</span>
+                        <a href="hardware/svg/dolly_assembly_iso.svg" class="download-btn" download>Download SVG</a>
+                    </div>
+                </div>
+                
+                <div class="drawing-card">
+                    <div class="drawing-header">
+                        <span class="drawing-title">Top View</span>
+                        <span class="drawing-badge" style="background: #6b7280;">Original</span>
+                    </div>
+                    <div class="drawing-content">
+                        <img src="hardware/svg/dolly_assembly_top.svg" alt="Top View">
+                    </div>
+                    <div class="drawing-footer">
+                        <span>Clean technical drawing</span>
+                        <a href="hardware/svg/dolly_assembly_top.svg" class="download-btn" download>Download SVG</a>
+                    </div>
+                </div>
+                
+                <div class="drawing-card">
+                    <div class="drawing-header">
+                        <span class="drawing-title">Front View</span>
+                        <span class="drawing-badge" style="background: #6b7280;">Original</span>
+                    </div>
+                    <div class="drawing-content">
+                        <img src="hardware/svg/dolly_assembly_front.svg" alt="Front View">
+                    </div>
+                    <div class="drawing-footer">
+                        <span>Clean technical drawing</span>
+                        <a href="hardware/svg/dolly_assembly_front.svg" class="download-btn" download>Download SVG</a>
+                    </div>
+                </div>
+                
+                <div class="drawing-card">
+                    <div class="drawing-header">
+                        <span class="drawing-title">Side View</span>
+                        <span class="drawing-badge" style="background: #6b7280;">Original</span>
+                    </div>
+                    <div class="drawing-content">
+                        <img src="hardware/svg/dolly_assembly_side.svg" alt="Side View">
+                    </div>
+                    <div class="drawing-footer">
+                        <span>Clean technical drawing</span>
+                        <a href="hardware/svg/dolly_assembly_side.svg" class="download-btn" download>Download SVG</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 50px; color: #6b7280;">
+            <p>Dolly Robot - Open Source Modular Robot Project</p>
+            <p>Technical drawings generated with CADQuery | View source on GitHub</p>
+        </div>
+    </div>
+    
+    <script>
+        function showSet(set) {
+            // Update button states
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Show/hide drawing sets
+            const labeledSet = document.getElementById('labeled-set');
+            const originalSet = document.getElementById('original-set');
+            
+            if (set === 'all') {
+                labeledSet.style.display = 'block';
+                originalSet.style.display = 'block';
+            } else if (set === 'labeled') {
+                labeledSet.style.display = 'block';
+                originalSet.style.display = 'none';
+            } else if (set === 'original') {
+                labeledSet.style.display = 'none';
+                originalSet.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
